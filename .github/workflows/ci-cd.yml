@@ -55,6 +55,6 @@ jobs:
             cd /opt/musicjam-infra
             docker network inspect musicjam-shared >/dev/null 2>&1 || docker network create musicjam-shared
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker compose -f docker-compose.yaml -f docker-compose.staging.yml pull
-            docker compose -f docker-compose.yaml -f docker-compose.staging.yml up -d
+            docker compose pull
+            docker compose up -d
             docker image prune -f
