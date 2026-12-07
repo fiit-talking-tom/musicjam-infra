@@ -60,7 +60,8 @@ services:
     image: "prom/prometheus"
     restart: unless-stopped
     volumes:
-      - prometheus_data:/var/lib/prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
     networks:
       - shared
 
