@@ -41,7 +41,7 @@ jobs:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
-          source: ".env,docker-compose.yaml,prometheus.yml,docker-compose.override.yml,setup,elasticsearch,logstash"
+          source: ".env,docker-compose.yaml,prometheus.yml,setup,elasticsearch,logstash"
           target: "/opt/musicjam_infra"
           overwrite: true
 
