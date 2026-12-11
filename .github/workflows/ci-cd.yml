@@ -42,7 +42,8 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           source: ".env,docker-compose.yaml,prometheus.yml,setup,elasticsearch,logstash"
-          target: "/opt/musicjam-infra"
+          target: "/opt/musicjam_infra"
+          overwrite: true
 
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.3
@@ -52,9 +53,9 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           script: |
             set -e
-            cd /opt/musicjam-infra
+            cd /opt/musicjam_infra
             docker network inspect musicjam-shared >/dev/null 2>&1 || docker network create musicjam-shared
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker compose -f docker-compose.yaml -f docker-compose.staging.yml pull
-            docker compose -f docker-compose.yaml -f docker-compose.staging.yml up -d
+            docker compose pull
+            docker compose up -d --force-recreate
             docker image prune -f
