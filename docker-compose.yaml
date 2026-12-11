@@ -73,8 +73,6 @@ services:
       GF_SERVER_ROOT_URL: "https://test.musicjam.fun:3000/"
     volumes:
       - grafana_data:/var/lib/grafana
-    ports:
-      - "3000:3000"
     networks:
       - shared
 
